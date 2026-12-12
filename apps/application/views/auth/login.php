@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Login - Sistem Monitoring Stok Bahan Makanan Warung Mie Ayam Mastono">
     <title>Login - Mie Ayam Mastono</title>
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/img/favicon-ayam.svg') ?>">
+    <link rel="shortcut icon" type="image/svg+xml" href="<?= base_url('assets/img/favicon-ayam.svg') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
 <body>

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Persediaan - Warung Mie Ayam Mastono</title>
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/img/favicon-ayam.svg') ?>">
+    <link rel="shortcut icon" type="image/svg+xml" href="<?= base_url('assets/img/favicon-ayam.svg') ?>">
     <style>
         * {
             box-sizing: border-box;
