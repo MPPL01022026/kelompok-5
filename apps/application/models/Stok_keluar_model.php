@@ -89,4 +89,27 @@ class Stok_keluar_model extends CI_Model {
         $this->db->order_by('stok_keluar.tanggal', 'DESC');
         return $this->db->get()->result();
     }
+
+    /**
+     * Get total outgoing stock summary per bahan for the last N days
+     */
+    public function get_usage_summary_by_days($days = 7)
+    {
+        $days = max(1, (int) $days);
+        $start_date = date('Y-m-d', strtotime('-' . ($days - 1) . ' days'));
+        $end_date   = date('Y-m-d');
+
+        $this->db->select('bahan_id, SUM(jumlah) AS total_keluar, COUNT(*) AS jumlah_transaksi');
+        $this->db->from($this->table);
+        $this->db->where('tanggal >=', $start_date);
+        $this->db->where('tanggal <=', $end_date);
+        $this->db->group_by('bahan_id');
+
+        $rows = $this->db->get()->result();
+        $map = [];
+        foreach ($rows as $row) {
+            $map[$row->bahan_id] = $row;
+        }
+        return $map;
+    }
 }

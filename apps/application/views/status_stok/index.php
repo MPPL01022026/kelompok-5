@@ -24,7 +24,7 @@ $count_safe = count($bahan) - count($low_stock);
     <div class="stat-card danger" onclick="filterByStatus('danger')" style="cursor: pointer;">
         <div class="stat-icon">🚨</div>
         <div class="stat-value"><?= $count_empty ?></div>
-        <div class="stat-label">Stok Habis / Kritis (0)</div>
+        <div class="stat-label">Stok Habis (0)</div>
     </div>
 </div>
 

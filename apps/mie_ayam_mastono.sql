@@ -31,6 +31,7 @@ CREATE TABLE `bahan` (
   `id` int(11) NOT NULL,
   `kode_bahan` varchar(20) NOT NULL,
   `nama_bahan` varchar(100) NOT NULL,
+  `gambar` varchar(255) DEFAULT NULL,
   `kategori_id` int(11) DEFAULT NULL,
   `satuan` varchar(20) NOT NULL,
   `stok_saat_ini` decimal(10,2) NOT NULL DEFAULT 0.00,
@@ -45,11 +46,11 @@ CREATE TABLE `bahan` (
 -- Dumping data untuk tabel `bahan`
 --
 
-INSERT INTO `bahan` (`id`, `kode_bahan`, `nama_bahan`, `kategori_id`, `satuan`, `stok_saat_ini`, `batas_minimum`, `harga_satuan`, `keterangan`, `created_at`, `updated_at`) VALUES
-(1, 'BHN-001', 'Mie Basah', 1, 'kg', 25.00, 5.00, 15000.00, NULL, '2026-10-01 22:08:51', NULL),
-(2, 'BHN-002', 'Daging Ayam', 1, 'kg', 15.00, 3.00, 35000.00, NULL, '2026-10-01 22:08:51', NULL),
-(4, 'BHN-004', 'Minyak Goreng', 2, 'liter', 8.00, 2.00, 18000.00, NULL, '2026-10-01 22:08:51', NULL),
-(10, 'BHN-010', 'Bakso', 4, 'kg', 10.00, 2.00, 40000.00, NULL, '2026-10-01 22:08:51', NULL);
+INSERT INTO `bahan` (`id`, `kode_bahan`, `nama_bahan`, `gambar`, `kategori_id`, `satuan`, `stok_saat_ini`, `batas_minimum`, `harga_satuan`, `keterangan`, `created_at`, `updated_at`) VALUES
+(1, 'BHN-001', 'Mie Basah', NULL, 1, 'kg', 25.00, 5.00, 15000.00, NULL, '2026-10-01 22:08:51', NULL),
+(2, 'BHN-002', 'Daging Ayam', NULL, 1, 'kg', 15.00, 3.00, 35000.00, NULL, '2026-10-01 22:08:51', NULL),
+(4, 'BHN-004', 'Minyak Goreng', NULL, 2, 'liter', 8.00, 2.00, 18000.00, NULL, '2026-10-01 22:08:51', NULL),
+(10, 'BHN-010', 'Bakso', NULL, 4, 'kg', 10.00, 2.00, 40000.00, NULL, '2026-10-01 22:08:51', NULL);
 
 -- --------------------------------------------------------
 

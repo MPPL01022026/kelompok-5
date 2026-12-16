@@ -36,7 +36,7 @@
         <div class="d-flex align-center gap-1">
             <span class="badge badge-success"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; margin-right:4px;"></span> Aman</span>
             <span class="badge badge-warning"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#f59e0b; margin-right:4px;"></span> Menipis</span>
-            <span class="badge badge-danger"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#ef4444; margin-right:4px;"></span> Kritis/Habis</span>
+            <span class="badge badge-danger"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#ef4444; margin-right:4px;"></span> Habis</span>
         </div>
     </div>
     <div class="card-body">
@@ -50,10 +50,13 @@
                     'Minyak Goreng' => '🫗',
                     'Bawang Merah'  => '🧅',
                     'Bawang Putih'  => '🧄',
-                    'Sawi Hijau'    => '🥬',
+                    'Sawi'          => '🥬',
                     'Daun Bawang'   => '🌱',
                     'Pangsit'       => '🥟',
                     'Bakso'         => '🧆',
+                    'Ceker'         => '🍗',
+                    'Hati'          => '🥩',
+                    'Acar'          => '🥒',
                     'Garam'         => '🧂',
                     'Gula'          => '🍬',
                     'Merica'        => '🌶️',
@@ -80,7 +83,18 @@
                     $pct = min(100, max(4, round(($b->stok_saat_ini / $max_ref) * 100)));
                 ?>
                     <div class="twin-item <?= $status_class ?>">
-                        <div class="twin-icon"><?= $icon ?></div>
+                        <div class="twin-icon">
+                            <?php if (!empty($b->gambar)): ?>
+                                <img src="<?= base_url('assets/uploads/bahan/' . htmlspecialchars($b->gambar)) ?>"
+                                     alt="<?= htmlspecialchars($b->nama_bahan) ?>"
+                                     width="40"
+                                     height="40"
+                                     class="twin-img"
+                                     style="width: 40px; height: 40px; object-fit: cover; border-radius: 8px; display: inline-block; vertical-align: middle;">
+                            <?php else: ?>
+                                <?= $icon ?>
+                            <?php endif; ?>
+                        </div>
                         <div class="twin-name" title="<?= htmlspecialchars($b->nama_bahan) ?>">
                             <?= htmlspecialchars($b->nama_bahan) ?>
                         </div>
@@ -203,5 +217,117 @@
                 </div>
             <?php endif; ?>
         </div>
+    </div>
+</div>
+
+<!-- Grafik Prediksi Kapan Stok Akan Habis (7 Hari Terakhir) -->
+<div class="card mt-3">
+    <div class="card-header">
+        <div>
+            <h3 style="display: flex; align-items: center; gap: 8px;">
+                <span>📉</span> Prediksi Ketahanan Stok (7 Hari Terakhir)
+            </h3>
+            <p class="fs-sm text-muted" style="margin-top: 4px;">
+                Estimasi sisa hari sebelum stok habis berdasarkan rata-rata pemakaian 7 hari terakhir
+            </p>
+        </div>
+        <div class="d-flex align-center gap-1" style="flex-wrap: wrap;">
+            <span class="badge badge-danger">≤ 2 Hari (Kritis)</span>
+            <span class="badge badge-warning">3–5 Hari (Waspada)</span>
+            <span class="badge badge-success">&gt; 5 Hari (Aman)</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <?php if (!empty($stock_predictions)): ?>
+            <div class="prediction-chart">
+                <div class="prediction-scale">
+                    <div class="scale-label-spacer"></div>
+                    <div class="scale-track">
+                        <span>0h</span>
+                        <span>7h</span>
+                        <span>14h</span>
+                        <span>21h</span>
+                        <span>28h+</span>
+                    </div>
+                    <div class="scale-result-spacer"></div>
+                </div>
+
+                <?php foreach ($stock_predictions as $pred):
+                    $max_chart_days = 28;
+                    $bar_pct = 0;
+                    $badge_class = 'badge-muted';
+                    $days_text = 'Belum ada data';
+                    $stok_fmt = rtrim(rtrim(number_format($pred->stok_saat_ini, 2, ',', '.'), '0'), ',');
+                    $avg_fmt = $pred->avg_daily > 0
+                        ? rtrim(rtrim(number_format($pred->avg_daily, 2, ',', '.'), '0'), ',') . ' ' . htmlspecialchars($pred->satuan) . '/hari'
+                        : '0 ' . htmlspecialchars($pred->satuan) . '/hari';
+
+                    if ($pred->status === 'habis') {
+                        $bar_pct = 4;
+                        $badge_class = 'badge-danger';
+                        $days_text = '0 hari';
+                    } elseif ($pred->sisa_hari !== null) {
+                        $bar_pct = min(100, max(5, round(($pred->sisa_hari / $max_chart_days) * 100, 1)));
+                        if ($pred->sisa_hari < 1) {
+                            $days_text = '< 1 hari';
+                        } else {
+                            $days_text = rtrim(rtrim(number_format($pred->sisa_hari, 1, ',', '.'), '0'), ',') . ' hari';
+                        }
+
+                        if ($pred->status === 'kritis') {
+                            $badge_class = 'badge-danger';
+                        } elseif ($pred->status === 'waspada') {
+                            $badge_class = 'badge-warning';
+                        } else {
+                            $badge_class = 'badge-success';
+                        }
+                    }
+                ?>
+                    <div class="prediction-row">
+                        <div class="prediction-info">
+                            <div class="prediction-name" title="<?= htmlspecialchars($pred->nama_bahan) ?>">
+                                <?= htmlspecialchars($pred->nama_bahan) ?>
+                            </div>
+                            <div class="prediction-meta">
+                                Sisa: <strong><?= $stok_fmt ?> <?= htmlspecialchars($pred->satuan) ?></strong>
+                                • Rata-rata: <?= $avg_fmt ?>
+                            </div>
+                        </div>
+
+                        <div class="prediction-bar-wrap" title="Estimasi ketahanan: <?= $days_text ?> (<?= htmlspecialchars($pred->estimasi_tanggal) ?>)">
+                            <div class="prediction-gridlines">
+                                <span style="left: 25%;"></span>
+                                <span style="left: 50%;"></span>
+                                <span style="left: 75%;"></span>
+                            </div>
+                            <?php if ($pred->status === 'no_data'): ?>
+                                <div class="prediction-bar status-no-data" style="width: 100%;">
+                                    <span>Belum ada transaksi keluar 7 hari terakhir</span>
+                                </div>
+                            <?php else: ?>
+                                <div class="prediction-bar status-<?= $pred->status ?>" style="width: <?= $bar_pct ?>%;">
+                                    <?php if ($bar_pct >= 22): ?>
+                                        <span><?= $days_text ?></span>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="prediction-result">
+                            <span class="badge <?= $badge_class ?>"><?= $days_text ?></span>
+                            <div class="prediction-date">
+                                <?= $pred->status === 'habis' ? 'Segera restock' : ($pred->status === 'no_data' ? '-' : 'Habis: ' . htmlspecialchars($pred->estimasi_tanggal)) ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php else: ?>
+            <div class="empty-state">
+                <div class="empty-icon">📉</div>
+                <h4>Belum Ada Data Bahan</h4>
+                <p>Tambahkan bahan dan catat transaksi stok keluar untuk melihat prediksi ketahanan stok.</p>
+            </div>
+        <?php endif; ?>
     </div>
 </div>

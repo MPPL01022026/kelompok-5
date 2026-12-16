@@ -7,14 +7,14 @@
     <title><?= isset($title) ? $title . ' - ' : '' ?>Mie Ayam Mastono</title>
     <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/img/icon-mie.jpg') ?>">
     <link rel="shortcut icon" type="image/svg+xml" href="<?= base_url('assets/img/icon-mie.jpg') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=' . @filemtime(FCPATH . 'assets/css/style.css')) ?>">
 </head>
 <body>
     <div class="layout">
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-brand">
-                <div class="brand-icon">🍜</div>
+                <div class="brand-icon">🍝</div>
                 <div class="brand-text">
                     <h2>Mie Ayam Mastono</h2>
                     <span>Monitoring Stok Digital</span>

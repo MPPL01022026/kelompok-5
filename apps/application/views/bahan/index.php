@@ -56,10 +56,19 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <strong><?= htmlspecialchars($b->nama_bahan) ?></strong>
-                                    <?php if (!empty($b->keterangan)): ?>
-                                        <div class="fs-sm text-muted"><?= htmlspecialchars($b->keterangan) ?></div>
-                                    <?php endif; ?>
+                                    <div class="d-flex align-center gap-1">
+                                        <?php if (!empty($b->gambar)): ?>
+                                            <img src="<?= base_url('assets/uploads/bahan/' . htmlspecialchars($b->gambar)) ?>"
+                                                 alt="<?= htmlspecialchars($b->nama_bahan) ?>"
+                                                 style="width: 34px; height: 34px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0;">
+                                        <?php endif; ?>
+                                        <div>
+                                            <strong><?= htmlspecialchars($b->nama_bahan) ?></strong>
+                                            <?php if (!empty($b->keterangan)): ?>
+                                                <div class="fs-sm text-muted"><?= htmlspecialchars($b->keterangan) ?></div>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td><?= htmlspecialchars($b->nama_kategori ?? '-') ?></td>
                                 <td><?= htmlspecialchars($b->satuan) ?></td>
@@ -113,7 +122,7 @@
             <h3>+ Tambah Bahan Makanan</h3>
             <button class="modal-close" onclick="closeModal('modalTambah')">&times;</button>
         </div>
-        <form action="<?= base_url('bahan/tambah') ?>" method="POST">
+        <form action="<?= base_url('bahan/tambah') ?>" method="POST" enctype="multipart/form-data">
             <div class="modal-body">
                 <div class="form-group mb-2">
                     <label class="form-label">Kode Bahan</label>
@@ -162,6 +171,12 @@
                 </div>
 
                 <div class="form-group mb-2">
+                    <label class="form-label">Gambar Bahan (Opsional)</label>
+                    <input type="file" name="gambar" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp">
+                    <div class="fs-sm text-muted" style="margin-top: 4px;">Format: JPG, PNG, GIF, WEBP (Maks. 2 MB)</div>
+                </div>
+
+                <div class="form-group mb-2">
                     <label class="form-label">Keterangan / Catatan</label>
                     <textarea name="keterangan" class="form-control" rows="2" placeholder="Catatan tambahan seperti merk, supplier biasa, dsb."></textarea>
                 </div>
@@ -181,7 +196,7 @@
             <h3>✏️ Edit Data Bahan</h3>
             <button class="modal-close" onclick="closeModal('modalEdit')">&times;</button>
         </div>
-        <form id="formEditBahan" action="" method="POST">
+        <form id="formEditBahan" action="" method="POST" enctype="multipart/form-data">
             <div class="modal-body">
                 <div class="form-group mb-2">
                     <label class="form-label">Kode Bahan</label>
@@ -222,6 +237,19 @@
                         <label class="form-label">Harga Satuan (Rp)</label>
                         <input type="number" name="harga_satuan" id="edit_harga_satuan" class="form-control">
                     </div>
+                </div>
+
+                <div class="form-group mb-2">
+                    <label class="form-label">Gambar Bahan (Opsional)</label>
+                    <div id="edit_gambar_preview" style="display: none; align-items: center; gap: 12px; margin-bottom: 8px;">
+                        <img id="edit_gambar_img" src="" alt="Preview" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border);">
+                        <label class="fs-sm text-muted" style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            <input type="checkbox" name="hapus_gambar" id="edit_hapus_gambar" value="1">
+                            Hapus gambar saat ini
+                        </label>
+                    </div>
+                    <input type="file" name="gambar" id="edit_gambar" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp">
+                    <div class="fs-sm text-muted" style="margin-top: 4px;">Kosongkan jika tidak ingin mengganti gambar (Maks. 2 MB)</div>
                 </div>
 
                 <div class="form-group mb-2">
@@ -268,6 +296,18 @@ function editBahan(data) {
     document.getElementById('edit_batas_minimum').value = data.batas_minimum;
     document.getElementById('edit_harga_satuan').value = data.harga_satuan;
     document.getElementById('edit_keterangan').value = data.keterangan || '';
+    document.getElementById('edit_gambar').value = '';
+    document.getElementById('edit_hapus_gambar').checked = false;
+
+    const previewWrap = document.getElementById('edit_gambar_preview');
+    const previewImg = document.getElementById('edit_gambar_img');
+    if (data.gambar) {
+        previewImg.src = '<?= base_url('assets/uploads/bahan/') ?>' + data.gambar;
+        previewWrap.style.display = 'flex';
+    } else {
+        previewImg.src = '';
+        previewWrap.style.display = 'none';
+    }
     openModal('modalEdit');
 }
 </script>
