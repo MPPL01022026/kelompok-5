@@ -332,9 +332,9 @@ Beberapa bahan yang menjadi bagian dari sistem monitoring antara lain:
 </p>
 
 ## 🗺️ Peta Tahapan Proyek
-<p align="center"><img src="warungsrc/tahapan.svg" alt="Tusuk progres fase WBS" width="100%"></p>
+<p align="center"><img src="warungsrc/tahapan-akhir.svg" alt="Tusuk progres fase WBS" width="100%"></p>
 
-<details>
+<<details>
 <summary><strong>⭐ LEVEL 1 — Inisiasi Proyek　🟩 Selesai</strong></summary>
 
 - [x] Identifikasi permasalahan pengelolaan stok bahan makanan.
@@ -364,8 +364,7 @@ Beberapa bahan yang menjadi bagian dari sistem monitoring antara lain:
 </details>
 
 <details>
-<summary><strong>⭐ LEVEL 3 — Analisis Kebutuhan Sistem　🟩 Baseline Selesai
-</strong></summary>
+<summary><strong>⭐ LEVEL 3 — Analisis Kebutuhan Sistem　🟩 Selesai</strong></summary>
 
 - [x] Observasi pengelolaan stok bahan makanan.
 - [x] Diskusi dengan pemilik/pengelola warung.
@@ -380,7 +379,7 @@ Beberapa bahan yang menjadi bagian dari sistem monitoring antara lain:
 </details>
 
 <details>
-<summary><strong>⭐ LEVEL 4 — Perancangan Sistem (Design & Architecture)　🟩 Baseline Selesai</strong></summary>
+<summary><strong>⭐ LEVEL 4 — Perancangan Sistem (Design & Architecture)　🟩 Selesai</strong></summary>
 
 - [x] Perancangan arsitektur sistem.
 - [x] Perancangan database.
@@ -395,52 +394,51 @@ Beberapa bahan yang menjadi bagian dari sistem monitoring antara lain:
 </details>
 
 <details>
-<summary><strong>🔹 LEVEL 5 — Pengembangan Aplikasi (Implementation)　▶️ Sedang Berjalan</strong></summary>
+<summary><strong>⭐ LEVEL 5 — Pengembangan Aplikasi (Implementation)　🟩 Selesai</strong></summary>
 
-- [ ] Implementasi database MySQL.
-- [ ] Implementasi autentikasi dan login.
-- [ ] Implementasi pengelolaan data bahan makanan.
-- [ ] Implementasi pencatatan stok masuk.
-- [ ] Implementasi pencatatan stok keluar.
-- [ ] Implementasi monitoring persediaan.
-- [ ] Implementasi status kondisi stok.
-- [ ] Implementasi peringatan stok minimum.
-- [ ] Implementasi riwayat perubahan stok.
-- [ ] Implementasi dashboard monitoring.
-- [ ] Implementasi representasi Digital Twin.
-- [ ] Integrasi seluruh fitur aplikasi.
+- [x] Implementasi database MySQL.
+- [x] Implementasi autentikasi dan login.
+- [x] Implementasi pengelolaan data bahan makanan.
+- [x] Implementasi pencatatan stok masuk.
+- [x] Implementasi pencatatan stok keluar.
+- [x] Implementasi monitoring persediaan.
+- [x] Implementasi status kondisi stok.
+- [x] Implementasi peringatan stok minimum.
+- [x] Implementasi riwayat perubahan stok.
+- [x] Implementasi dashboard monitoring.
+- [x] Implementasi representasi Digital Twin.
+- [x] Integrasi seluruh fitur aplikasi.
 
 **Output:** Aplikasi monitoring stok bahan makanan dengan dashboard dan representasi Digital Twin.
 
 </details>
 
 <details>
-<summary><strong>🔒 LEVEL 6 — Pengujian Sistem (Testing & QA)</strong></summary>
+<summary><strong>⭐ LEVEL 6 — Pengujian Sistem (Testing & QA)　🟩 Selesai</strong></summary>
 
-- [ ] Pengujian fitur login.
-- [ ] Pengujian pengelolaan data bahan.
-- [ ] Pengujian stok masuk dan stok keluar.
-- [ ] Pengujian monitoring persediaan.
-- [ ] Pengujian peringatan stok minimum.
-- [ ] Pengujian dashboard.
-- [ ] Pengujian sinkronisasi Digital Twin.
-- [ ] Identifikasi dan perbaikan bug.
-- [ ] Validasi hasil pengujian sistem.
+- [x] Pengujian fitur login.
+- [x] Pengujian pengelolaan data bahan.
+- [x] Pengujian stok masuk dan stok keluar.
+- [x] Pengujian monitoring persediaan.
+- [x] Pengujian peringatan stok minimum.
+- [x] Pengujian dashboard.
+- [x] Pengujian sinkronisasi Digital Twin.
+- [x] Identifikasi dan perbaikan bug.
+- [x] Validasi hasil pengujian sistem.
 
 **Output:** Skenario pengujian, hasil QA/QC, dan dokumentasi perbaikan sistem.
 
 </details>
 
 <details>
-<summary><strong>🔒 LEVEL 7 — Dokumentasi Akhir & Rilis
-</strong></summary>
+<summary><strong>🔹 LEVEL 7 — Dokumentasi Akhir & Rilis　▶️ Sedang Berjalan</strong></summary>
 
-- [ ] Konfigurasi dan implementasi akhir sistem.
-- [ ] Input data awal bahan makanan.
+- [x] Konfigurasi dan implementasi akhir sistem.
+- [x] Input data awal bahan makanan.
 - [ ] Evaluasi hasil implementasi.
 - [ ] Evaluasi pelaksanaan Sprint.
 - [ ] Penyusunan dokumentasi penggunaan sistem.
-- [ ] Penyusunan laporan akhir MPPL.
+- [x] Penyusunan laporan akhir MPPL.
 - [ ] Finalisasi repository GitHub.
 - [ ] Pembuatan video demonstrasi sistem.
 - [ ] Persiapan dan presentasi hasil proyek.
@@ -476,5 +474,10 @@ Menghasilkan sistem monitoring stok bahan makanan yang mampu merepresentasikan k
   <img src="warungsrc/bingkai.svg" alt="Sistem Monitoring Stok Bahan Makanan" width="100%" />
 </p>
 <h2> 📄 Lisensi & Hak Cipta </h2>
+<!-- ===================================================== -->
+<!--                    FOOTER BANNER                     -->
+<!-- ===================================================== -->
 
-Dikembangkan oleh **Kelompok 5 MPPL 2026** - Program Studi Informatika, Universitas Samudra. Didedikasikan untuk kemajuan operasional UMKM **Warung Mie Ayam Mastono**.
+<p align="center">
+  <img src="warungsrc/footer-mastono.svg" alt="Mie Ayam Mas Tono - Kelompok 5 MPPL 2026" width="100%" />
+</p>
