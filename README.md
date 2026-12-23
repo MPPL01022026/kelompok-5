@@ -332,7 +332,7 @@ Beberapa bahan yang menjadi bagian dari sistem monitoring antara lain:
 </p>
 
 ## 🗺️ Peta Tahapan Proyek
-<p align="center"><img src="warungsrc/tahapan-akhir.svg" alt="Tusuk progres fase WBS" width="100%"></p>
+<p align="center"><img src="warungsrc/selesai-tahapan-akhir.svg" alt="Tusuk progres fase WBS" width="100%"></p>
 
 <<details>
 <summary><strong>⭐ LEVEL 1 — Inisiasi Proyek　🟩 Selesai</strong></summary>
@@ -431,22 +431,21 @@ Beberapa bahan yang menjadi bagian dari sistem monitoring antara lain:
 </details>
 
 <details>
-<summary><strong>🔹 LEVEL 7 — Dokumentasi Akhir & Rilis　▶️ Sedang Berjalan</strong></summary>
+<summary><strong>⭐ LEVEL 7 — Dokumentasi Akhir & Rilis　🟩 Selesai</strong></summary>
 
 - [x] Konfigurasi dan implementasi akhir sistem.
 - [x] Input data awal bahan makanan.
-- [ ] Evaluasi hasil implementasi.
-- [ ] Evaluasi pelaksanaan Sprint.
-- [ ] Penyusunan dokumentasi penggunaan sistem.
+- [x] Evaluasi hasil implementasi.
+- [x] Evaluasi pelaksanaan Sprint.
+- [x] Penyusunan dokumentasi penggunaan sistem.
 - [x] Penyusunan laporan akhir MPPL.
-- [ ] Finalisasi repository GitHub.
-- [ ] Pembuatan video demonstrasi sistem.
-- [ ] Persiapan dan presentasi hasil proyek.
+- [x] Finalisasi repository GitHub.
+- [x] Pembuatan video demonstrasi sistem.
+- [x] Persiapan dan presentasi hasil proyek.
 
 **Output:** Sistem final, dokumentasi, laporan akhir, video demo, dan repository GitHub final.
 
 </details>
-
 
 ### 🚀 Target Akhir Proyek
 Menghasilkan sistem monitoring stok bahan makanan yang mampu merepresentasikan kondisi persediaan secara digital, mencatat perubahan stok, serta membantu pemilik Warung Mie Ayam Mastono memantau ketersediaan bahan makanan secara lebih terstruktur.
