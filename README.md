@@ -135,7 +135,7 @@ Project ini bertujuan untuk membantu pemilik warung dalam:
 
 ### Warung Mi Ayam Mas Tono
 
-Beberapa bahan yang menjadi bagian dari sistem monitoring antara lain:
+Beberapa bahan utama yang menjadi bagian dari sistem monitoring antara lain:
 
 | 🥘 Bahan | 📦 Contoh Penggunaan | Satuan |
 |---|---|:---:|
@@ -143,8 +143,7 @@ Beberapa bahan yang menjadi bagian dari sistem monitoring antara lain:
 | 🍗 **Daging Ayam** | Topping utama mi ayam | kg |
 | 🥬 **Sawi Hijau** | Sayuran pelengkap | ikat |
 | 🌿 **Daun Bawang** | Pelengkap aromatik | ikat |
-| 🧂 **Minyak & Bumbu Racik** | Bahan penyedap dan kuah | liter / botol |
-| 🥚 **Telur Puyuh / Ayam** | Bahan pelengkap tambahan | butir |
+
 | 🥟 **Kulit Pangsit** | Pangsit goreng / rebus | bungkus |
 
 <p align="center">
