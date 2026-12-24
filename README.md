@@ -142,9 +142,7 @@ Beberapa bahan utama yang menjadi bagian dari sistem monitoring antara lain:
 | 🍜 **Mie Basah** | Bahan utama mi ayam | kg |
 | 🍗 **Daging Ayam** | Topping utama mi ayam | kg |
 | 🥬 **Sawi Hijau** | Sayuran pelengkap | ikat |
-| 🌿 **Daun Bawang** | Pelengkap aromatik | ikat |
-
-| 🥟 **Kulit Pangsit** | Pangsit goreng / rebus | bungkus |
+| 🛢️ **Minyak Goreng** | Menumis bumbu dan menggoreng | liter|
 
 <p align="center">
   <img src="warungsrc/bingkai.svg" alt="Sistem Monitoring Stok Bahan Makanan" width="100%" />
@@ -154,6 +152,7 @@ Beberapa bahan utama yang menjadi bagian dari sistem monitoring antara lain:
 
 | Fitur | Deskripsi |
 |:---:|---|
+| 🔐 **Login & Autentikasi** | Akses sistem dibatasi dengan username dan password yang tersimpan terenkripsi |
 | 📊 **Dashboard Digital Twin** | Visualisasi kondisi stok bahan dengan indikator kapasitas dan peringatan stok menipis |
 | 📦 **Data Bahan (CRUD)** | Mengelola data bahan makanan, kategori, satuan, harga, dan batas minimum stok |
 | 📥 **Pencatatan Stok Masuk** | Mencatat pasokan penerimaan bahan dari pasar dan otomatis memperbarui stok fisik |
@@ -162,6 +161,13 @@ Beberapa bahan utama yang menjadi bagian dari sistem monitoring antara lain:
 | 📋 **Log Riwayat (Audit Trail)** | Rekaman kronologis dari seluruh mutasi dan aktivitas sistem secara transparan |
 | 📑 **Laporan & Cetak Dokumen** | Rekapitulasi mutasi dan valuasi persediaan siap cetak formal / export PDF |
 
+### 🔑 Akun Demo
+
+| Username | Password | 
+|:---:|:---:|
+| `admin` | `admin123` | 
+
+> 💡 Gunakan akun di atas untuk mencoba aplikasi.
 <p align="center">
   <img src="warungsrc/bingkai.svg" alt="Sistem Monitoring Stok Bahan Makanan" width="100%" />
 </p>
